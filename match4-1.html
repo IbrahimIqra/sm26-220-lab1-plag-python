@@ -1,0 +1,124 @@
+<html>
+<head>
+<title>A1_Sec12_22101447---SHOWRAV-SUTRADHAR.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec20_22201685---NUSRAT-TABASSUM-PONNO.txt<p></p><pre>
+#Task 1
+import numpy as np
+def row_rotation(exam_week, seat_status):
+    rows =len(seat_status)
+    col =len(seat_status[0])
+    last=(exam_week-1)%rows
+
+    for i in range(exam_week):
+        new = np.empty_like(seat_status)
+        for i in range(rows):
+            new_row=(i+1)%rows
+            for j in range(col):
+                new[new_row][j]=seat_status[i][j]
+        seat_status = new
+
+    for i in range(rows):
+        for j in range(col):
+            print(seat_status[i][j], end=" ")
+        print()
+
+    return last
+
+#Task 2
+
+def compress_matrix(mat):
+    row=len(mat)
+    col=len(mat[0])
+    new= row//2
+    new1= col//2
+    temp = np.zeros((new, new1), dtype=int)
+    for i in range(new):
+        for j in range(new1):
+            sum=0
+            sum+=mat[2*i][2*j]
+            sum+=mat[2*i+1][2*j]
+            sum+=mat[2*i][2*j+1]
+            sum+=mat[2*i+1][2*j+1]
+            temp[i][j]=sum
+    return temp
+
+#Task 3
+
+def play_game(arena):
+    rows=len(arena)
+    colm=len(arena[1])
+    points=0
+    for r in range(rows):
+        for c in range(colm):
+<a name="1"></a><font color="#00FF00"><a href="match4-0.html#1" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_14.gif"/></a>
+
+            if arena[r][c] % 50== 0 and arena[r][c]!= 0:
+                if r-1&gt;= 0 and arena[r-1][c]==2:
+                    points+= 2
+                if r+1&lt;rows and arena[r + 1][c] == 2:
+                    points+= 2
+                if c-1&gt;= 0 and arena[r][c - 1] == 2:
+                    points += 2
+                if c+1&lt;colm and arena[r][c+1]==2:
+                    points += 2
+</font>    if points &gt;= 10:
+        print(points)
+    else:
+        print(points)
+
+#Task 4
+
+
+def rotate_secret(board):
+    n = len(board)
+    total = n//2
+
+    for i in range(total):
+        top = i
+        left = i
+        bottom = n-i-1
+        right = n-i-1
+        ghura = total- i  
+
+<a name="0"></a><font color="#FF0000"><a href="match4-0.html#0" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_22.gif"/></a>
+
+        for f in range(ghura):
+            temp = board[top][left]
+
+            i = top
+            while i &lt; bottom:
+                board[i][left] = board[i + 1][left]
+                i += 1
+
+            j = left
+            while j &lt; right:
+                board[bottom][j] = board[bottom][j + 1]
+                j += 1
+
+            i = bottom
+            while i &gt; top:
+                board[i][right] = board[i - 1][right]
+                i -= 1
+
+            j = right
+            while j &gt; left + 1:
+                board[top][j] = board[top][j - 1]
+                j -= 1
+
+            board[top][left + 1] = temp
+</font>
+<a name="2"></a><font color="#0000FF"><a href="match4-0.html#2" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_4.gif"/></a>
+
+    i = 0
+    while i &lt; n:
+        j = 0
+        while j &lt; n:
+            print(board[i][j], end="")
+            j += 1
+        i += 1
+</font>    print()</pre>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<html>
+<head>
+<title>A1_Sec12_22101447---SHOWRAV-SUTRADHAR.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec06_23301249---MD-RAFSAN-ELAHI.txt<p></p><pre>
+﻿Assignment-1
+def row_rotation(exam_week, seat_status):
+
+
+    total_rows = len(seat_status)
+    total_columns = len(seat_status[0])
+    rotations = exam_week - 1
+    while rotations &gt;= total_rows:
+        rotations = rotations - total_rows
+<a name="1"></a><font color="#00FF00"><a href="match0-0.html#1" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_15.gif"/></a>
+
+    while rotations &gt; 0:
+        temp_row = np.array([None] * total_columns)
+        i = 0
+        while i &lt; total_columns:
+            temp_row[i] = seat_status[total_rows - 1][i]
+            i += 1
+        current_row = total_rows - 1
+        while current_row &gt; 0:
+            i = 0
+            while i &lt; total_columns:
+                seat_status[current_row][i] = seat_status[current_row - 1][i]
+                i += 1
+
+
+            current_row -= 1
+        i = 0
+        while i &lt; total_columns:
+            seat_status[0][i] = temp_row[i]
+            i += 1
+
+
+        rotations -= 1
+    friend_row = 0
+
+
+    current_row = 0
+    while current_row &lt; total_rows:
+</font>        print("|", end=" ")
+        i = 0
+        while i &lt; total_columns:
+
+
+            print(seat_status[current_row][i], end=" | ")
+
+
+            if seat_status[current_row][i] == "AA":
+                friend_row = current_row + 1
+            i += 1
+        print()
+        current_row += 1
+
+
+    return friend_row
+
+
+Assignement-2:
+def compress_matrix(mat):
+
+
+    total_rows = len(mat)
+    total_columns = len(mat[0])
+
+
+    compressed_rows = total_rows // 2
+    compressed_columns = total_columns // 2
+
+
+    compressed_matrix = np.array([[0] * compressed_columns] * compressed_rows)
+
+
+    new_row = 0
+    current_row = 0
+
+
+    while current_row &lt; total_rows:
+        new_column = 0
+        current_column = 0
+
+
+        while current_column &lt; total_columns:
+
+
+            block_sum = 0
+            block_sum += mat[current_row][current_column]
+            block_sum += mat[current_row][current_column + 1]
+            block_sum += mat[current_row + 1][current_column]
+            block_sum += mat[current_row + 1][current_column + 1]
+            compressed_matrix[new_row][new_column] = block_sum
+            new_column += 1
+            current_column += 2
+        new_row += 1
+        current_row += 2
+
+
+    return compressed_matrix
+Assignment-3:
+<a name="2"></a><font color="#0000FF"><a href="match0-0.html#2" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_7.gif"/></a>
+
+def play_game(arena):
+    total_rows = len(arena)
+    total_columns = len(arena[0])
+    total_points = 0
+    current_row = 0
+    while current_row &lt; total_rows:
+
+
+        current_column = 0
+
+
+        while current_column &lt; total_columns:
+            if arena[current_row][current_column] &gt;= 50 and arena[current_row][current_column] % 50 == 0:
+                if current_row &gt; 0:
+</font>                    if arena[current_row - 1][current_column] == 2:
+                        total_points += 2
+                if current_row &lt; total_rows - 1:
+                    if arena[current_row + 1][current_column] == 2:
+                        total_points += 2
+                if current_column &gt; 0:
+                    if arena[current_row][current_column - 1] == 2:
+                        total_points += 2
+                if current_column &lt; total_columns - 1:
+<a name="3"></a><font color="#00FFFF"><a href="match0-0.html#3" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_3_5.gif"/></a>
+
+                    if arena[current_row][current_column + 1] == 2:
+                        total_points += 2
+            current_column += 1
+        current_row += 1
+    if total_points &gt;= 10:
+        print("Points Gained:", total_points, ". Your team has survived the game.", sep="")
+    else:
+        print("Points Gained:", total_points, ". Your team is out.", sep="")
+</font>
+
+Assignment-4:
+def rotate_secret(board):
+
+
+    total_rows = len(board)
+    total_layers = total_rows // 2
+
+
+    layer = total_layers - 1
+
+
+    while layer &gt;= 0:
+
+
+        top = layer
+        left = layer
+        bottom = total_rows - layer - 1
+        right = total_rows - layer - 1
+
+
+<a name="0"></a><font color="#FF0000"><a href="match0-0.html#0" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_18.gif"/></a>
+
+        rotations = total_layers - layer
+
+
+        while rotations &gt; 0:
+            temp = board[top][left]
+            row = top
+            while row &lt; bottom:
+                board[row][left] = board[row + 1][left]
+                row += 1
+
+
+            column = left
+            while column &lt; right:
+                board[bottom][column] = board[bottom][column + 1]
+                column += 1
+
+
+            row = bottom
+            while row &gt; top:
+                board[row][right] = board[row - 1][right]
+                row -= 1
+
+
+            column = right
+            while column &gt; left + 1:
+                board[top][column] = board[top][column - 1]
+                column -= 1
+
+
+            board[top][left + 1] = temp
+
+
+            rotations -= 1
+</font>
+
+<a name="4"></a><font color="#FF00FF"><a href="match0-0.html#4" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_4_4.gif"/></a>
+
+        layer -= 1
+
+
+    row = 0
+    while row &lt; total_rows:
+        column = 0
+        while column &lt; total_rows:
+            print(board[row][column], end="")
+            column += 1
+        row += 1</font></pre>
+</body>
+</html>

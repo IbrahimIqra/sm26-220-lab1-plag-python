@@ -1,0 +1,137 @@
+<html>
+<head>
+<title>A1_Sec17_23101443---NAFID-BIN-ANIS.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec13_22201761---MD-ABDUL-KAHAR-CHOWDHURY.txt<p></p><pre>
+﻿# Task 01:
+def row_rotation(exam_week,seat_status):
+rows= len(seat_status)
+columns= len(seat_status[0])
+N_array = np.zeros((rows,columns),dtype = object)
+for i in range(rows):
+  N_array[(i+exam_week-1)%len(seat_status)] = seat_status[i]
+print_matrix(N_array)
+for j in range(len(N_array)):
+  for k in range(len(N_array[j])):
+    if N_array[j][k]== "AA":
+      row_num = j+1
+      return row_num
+
+
+
+
+
+
+
+
+
+
+#Task 02:
+<a name="1"></a><font color="#00FF00"><a href="match27-0.html#1" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_5.gif"/></a>
+
+def compress_matrix(mat):
+rows = len(mat)
+cols = len(mat[0])
+N_array = np.zeros((rows//2, cols//2), dtype = int)
+for j in range(0,rows,2):
+</font>  sum = 0
+  for k in range(0,cols,2):
+    sum+=mat[j,k]+mat[j+1,k]+mat[j,k+1]+mat[j+1,k+1]
+    N_array[j//2,k//2]= sum
+    sum = 0
+return N_array
+
+
+
+
+
+
+
+
+
+
+#Task 03:
+<a name="0"></a><font color="#FF0000"><a href="match27-0.html#0" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_25.gif"/></a>
+
+def check_team_survival(arena):
+  rows = len(arena)
+  cols = len(arena[0])
+  total_points = 0
+
+
+
+
+  for i in range(rows):
+      for j in range (cols):
+          if arena[i][j]&gt;0 and arena[i][j] %50==0:
+              if i&gt;0 and arena[i-1][j]==2:
+                  total_points+=1
+              if i&lt;rows-1 and arena[i+1][j]==2:
+                  total_points+=1
+              if j&gt;0 and arena[i][j-1]==2:
+                  total_points+=1
+              if j&lt;col-1 and arena[i][j+1]==2:
+                  total_points+=1
+
+
+
+
+  if total_points &gt;=10:
+</font>      return f"Points Gained:{total_points}.Your team has survived the game."
+  else:
+      return f"Points Gained:{total_points}.Your team is out."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+def rotate_Secrect(board , layer):
+   i = len(board)
+   start = layer
+   end = i - 1 - layer
+   if start == end:
+       return
+   temp = board[start + 1][start]
+
+
+   for m in range(start + 1, end + 1):
+       board[m - 1][start] = board[m][start]
+
+
+   for n in range(start + 1, end + 1):
+       board[end][n - 1] = board[end][n]
+
+
+   for m in range(end - 1, start - 1, -1):
+       board[m + 1][end] = board[m][end]
+
+
+   for n in range(end - 1, start - 1, -1):
+       board[start][n + 1] = board[start][n]
+   board[start][start + 1] = temp
+
+
+
+
+def rotateSecret(board):
+   l = 1
+   for layer in range(len(board) // 2 - 1, -1, -1):
+       for _ in range(l):
+           rotate_layer(board, layer)
+       l+= 1
+
+
+   print("".join("".join(row) for row in board))</pre>
+</body>
+</html>

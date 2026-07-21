@@ -1,0 +1,140 @@
+<html>
+<head>
+<title>A1_Sec01_23301505---TASNUVA-RAHMAN.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec18_23116004---AYSHA-BUSHRA.txt<p></p><pre>
+﻿ASSIGNMENT TASK 1
+def row_rotation(exam_week, seat_status):
+    r = len(seat_status)
+    culs = len(seat_status[0])
+    rotate_policy = (exam_week - 1 )% r
+    for i in range (0, rotate_policy, 1):
+     arr =[]
+     arr = [None]*culs
+     for j in range (0, culs, 1):
+       arr[j] = seat_status[r-1][j]
+     for k in range(r-1, 0, -1):
+      for l in range(culs):
+        seat_status[k][l]=seat_status[k-1][l]
+     for m in range(culs):
+      seat_status[0][m] = arr[m]
+    print_matrix(seat_status)
+    for n in range(r):
+      for o in range(culs):
+          if seat_status[n][o] =='AA':
+            return n+1  
+   
+
+
+ASSIGNMENT TASK 2
+import numpy as np
+def compress_matrix(mat):
+    row = len(mat)
+    column = len(mat[0])
+    matrix_compressed = np.zeros((row//2, column//2), dtype = int)
+    for i in range(0, row//2, 1):
+      for j in range(0, column//2, 1):
+        old_row = i* 2
+        old_column = j * 2
+<a name="1"></a><font color="#00FF00"><a href="match23-0.html#1" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_5.gif"/></a>
+
+        matrix_compressed[i][j] = (mat[old_row][old_column]+ mat[old_row][old_column + 1]
+                                   + mat[old_row + 1][old_column]+ mat[old_row + 1][old_column+1])
+</font>           
+    return matrix_compressed
+
+
+ASSIGNMENT TASK 3
+def play_game(arena):
+  r = len(arena)
+  c = len(arena[0])
+  points_gained = 0
+  for i in range(0, r):
+    for k in range(0, c):
+      if arena[i][k] % 50 ==0 and arena[i][k] &gt; 0:
+        if i&gt;0:
+          if arena[i-1][k]==2:
+            points_gained +=2
+        if i&lt;k-1 :
+          if arena[i+1][k] == 2:
+<a name="2"></a><font color="#0000FF"><a href="match23-0.html#2" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_3.gif"/></a>
+
+            points_gained +=2
+        if k &gt; 0:
+          if arena[i][k-1] == 2:
+            points_gained +=2
+        if k &lt; c-1 :
+</font>          if arena[i][k+1]==2:
+            points_gained+=2
+  if points_gained &gt;= 10:
+    print("Points Gained: ", points_gained, "Your team has survived the game.", sep = " ")
+  else:
+    print("Points Gained: ", points_gained, ". Your team is out.", sep = " ")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ASSIGNMENT TASK 4
+def rotate_secret(board):
+    num = len(board)
+    lr = num//2
+    rotate = 1
+    for layer in range(lr-1,-1,-1):
+      up = layer
+      left = layer
+      down = num-layer-1
+      right = num-layer-1
+      per = 2*(down-up+right-left)
+      rate = rotate % per
+      for j in range(0, rate):
+<a name="0"></a><font color="#FF0000"><a href="match23-0.html#0" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_17.gif"/></a>
+
+        new = board[up][left]
+        for k in range(up, down):
+          board[k][left] = board[k+1][left]
+        for l in range(left,right):
+          board[down][l] = board[down][l+1]
+        for k in range(down, up, - 1):
+          board[k][right] = board[k-1][right]
+        for l in range(right,left+1,-1):
+          board[up][l]=board[up][l-1]
+        board[up][left + 1] = new
+</font>
+
+      rotate += 1
+    for i in range(0,num):
+        for j in range(0,num):
+            print(board[i][j], end="")
+    print()</pre>
+</body>
+</html>

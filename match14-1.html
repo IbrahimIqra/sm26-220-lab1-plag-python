@@ -1,0 +1,141 @@
+<html>
+<head>
+<title>A1_Sec18_22301635---MAHMUDA-ALAM.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec07_23201202---LEON-GHOSH.txt<p></p><pre>
+﻿Assignment Task 1 
+def row_rotation(exam_week, seat_status):
+  seat_pos=np.copy(seat_status)
+
+
+  ro1,col1= len(seat_pos), len(seat_pos[0])
+  for i in range(exam_week-1):
+        tem = np.zeros(col1, dtype=object)
+        for j in range(col1):
+            tem[j] = seat_pos[ro1 - 1][j]
+        for k in range(ro1 - 1, 0, -1):
+          seat_pos[k] = seat_pos[k - 1]
+
+
+        for j in range(col1):
+            seat_pos[0][j] = tem[j]
+  print_matrix(seat_pos)
+
+
+  for p in range(ro1):
+    for q in range (col1):
+      if seat_pos[p][q]=="AA":
+        return p+1
+
+
+
+
+Assignment Task 2
+def compress_matrix(mtrx):
+  ini_row,ini_col = len(mtrx), len(mtrx[0])
+  comp_mat=np.zeros((ini_row//2,ini_col//2),dtype=int)
+  for i in range (0,ini_row,2):
+    for j in range (0,ini_col,2):
+<a name="1"></a><font color="#00FF00"><a href="match14-0.html#1" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_5.gif"/></a>
+
+      comp_mat[i//2][j//2]+=mtrx[i][j]+mtrx[i+1][j]+mtrx[i][j+1]+mtrx[i+1][j+1]
+</font>  return comp_mat
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Assignment Task 3
+def play_game(arena):
+<a name="2"></a><font color="#0000FF"><a href="match14-0.html#2" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_3.gif"/></a>
+
+  row_cnt,col_cnt = len(arena) ,len(arena[0])
+  act_plr=0
+  for i in range (row_cnt):
+    for j in range (col_cnt):
+      cur_cell= arena[i][j]
+      if cur_cell%50==0 and cur_cell !=0:
+</font>        act_plr+=1
+
+
+  nbr_row=np.zeros(act_plr*4,dtype=int)
+  nbr_col=np.zeros(act_plr*4,dtype=int)
+  g_idx=0
+  for k in range(row_cnt):
+    for l in range(col_cnt):
+      if arena[k][l] % 50 == 0:
+        if arena[k][l] != 0:
+          nbr_row[g_idx] = k - 1
+          nbr_col[g_idx] = l
+          nbr_row[g_idx + 1] = k
+          nbr_col[g_idx + 1] = l - 1
+          nbr_row[g_idx + 2] = k
+          nbr_col[g_idx + 2] = l + 1
+          nbr_row[g_idx + 3] = k + 1
+          nbr_col[g_idx + 3] = l
+          g_idx += 4
+
+
+    total = 0
+    for h in range(len(nbr_row)):
+        tgt_r = nbr_row[h]
+        tgt_c = nbr_col[h]
+        if 0 &lt;= tgt_r &lt; row_cnt and 0 &lt;= tgt_c &lt; col_cnt:
+            if arena[tgt_r][tgt_c] == 2:
+                total += arena[tgt_r][tgt_c]
+  if total &lt; 10 :
+    print(f"Points Gained: {total} . Your team is out.")
+  else :
+    print(f"Points Gained: {total} . Your team has survived the game.")
+
+
+
+
+Assignment Task 4
+def rotate_secret(board):
+  N = len(board)
+  tot_lrs = N//2
+  for i in range(tot_lrs):
+    rot_cnt = tot_lrs-i
+<a name="0"></a><font color="#FF0000"><a href="match14-0.html#0" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_19.gif"/></a>
+
+    t_bdr =i
+    b_bdr =N-1-i
+    l_bdr =i
+    r_bdr =N-1-i
+
+
+
+
+    for k in range(rot_cnt):
+            for idx in range(r_bdr-l_bdr):
+                temp = board[t_bdr][l_bdr+idx]
+                board[t_bdr][l_bdr+idx] = board[b_bdr-idx][l_bdr]
+                board[b_bdr-idx][l_bdr] = board[b_bdr][r_bdr-idx]
+                board[b_bdr][r_bdr-idx] = board[t_bdr+idx][r_bdr]
+                board[t_bdr +idx][r_bdr]=temp
+
+
+  for row_idx in range(N):
+        for col_idx in range(N):
+            print(board[row_idx][col_idx], end="")
+</font>  print()</pre>
+</body>
+</html>

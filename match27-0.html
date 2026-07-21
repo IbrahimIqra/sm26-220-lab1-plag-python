@@ -1,0 +1,100 @@
+<html>
+<head>
+<title>A1_Sec17_23101443---NAFID-BIN-ANIS.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec17_23101443---NAFID-BIN-ANIS.txt<p></p><pre>
+﻿Assignment Task-01
+def row_rotation(exam_week, seat_status):
+    r = seat_status.shape[0]
+    c = seat_status.shape[1]
+    temp_arr = np.array([None] * c, dtype=str)
+    for _ in range(exam_week - 1):
+        temp_arr[:] = seat_status[r - 1]
+        for x in range(r - 1, 0, -1):
+            seat_status[x] = seat_status[x - 1]
+        seat_status[0] = temp_arr
+    a_arr = 0
+    for x in range(r):
+        if "AA" in seat_status[x]:
+            a_arr = x
+            break
+    print_matrix(seat_status)
+    return a_arr + 1
+
+
+
+Assignment Task-02
+<a name="1"></a><font color="#00FF00"><a href="match27-1.html#1" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_5.gif"/></a>
+
+def compress_matrix(mat):
+    r = len(mat)
+    c = len(mat[0])
+    result = np.zeros((r // 2, c // 2), dtype=int)
+    for x in range(r // 2):
+</font>        for y in range(c // 2):
+            result[x][y] = (
+                mat[x*2][y*2] +
+                mat[x*2][y*2 + 1] +
+                mat[x*2 + 1][y*2] +
+                mat[x*2 + 1][y*2 + 1]
+            )
+    return result
+
+
+
+Assignment Task-03
+<a name="0"></a><font color="#FF0000"><a href="match27-1.html#0" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_23.gif"/></a>
+
+def aliceinborderlands(matrix):
+    r = len(matrix)
+    c = len(matrix[0])
+    pts = 0
+    for x in range(r):
+        for y in range(c):
+            if matrix[x][y] != 0 and matrix[x][y] % 50 == 0:
+                if x &gt; 0 and matrix[x-1][y] == 2:
+                    pts += 2
+                if x &lt; r - 1 and matrix[x+1][y] == 2:
+                    pts += 2
+                if y &gt; 0 and matrix[x][y-1] == 2:
+                    pts += 2
+                if y &lt; c - 1 and matrix[x][y+1] == 2:
+                    pts += 2
+    if pts &gt;= 10:
+</font>        return "Points Gained: " + str(pts) + ". Your team has survived the game."
+    else:
+        return "Points Gained: " + str(pts) + ". Your team is out."
+   
+
+
+Assignment Task-04
+def rotateSecret(board):
+    s = len(board)
+    lrs = s // 2
+    for x in range(lrs):
+        layer = lrs - x - 1
+        for y in range(x + 1):
+            rotate_layer(board, layer, s)
+    msg = ""
+    for r in board:
+        for letter in r:
+            msg += letter
+    print(msg)
+
+
+def rotate_layer(board, layer, s):
+    first = layer
+    last = s - 1 - layer
+    tmp = board[first + 1][first]
+    for y in range(first, last + 1):
+        board[first][y], tmp = tmp, board[first][y]
+    for x in range(first + 1, last + 1):
+        board[x][last], tmp = tmp, board[x][last]
+    for y in range(last - 1, first - 1, -1):
+        board[last][y], tmp = tmp, board[last][y]
+    for x in range(last - 1, first, -1):
+        board[x][first], tmp = tmp, board[x][first]</pre>
+</body>
+</html>

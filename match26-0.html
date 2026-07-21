@@ -1,0 +1,108 @@
+<html>
+<head>
+<title>A1_Sec20_22301544---SAMRAT-SADEKIN.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec20_22301544---SAMRAT-SADEKIN.txt<p></p><pre>
+﻿Assignment task 1:
+
+
+def row_rotation(exam_week, seat_status):
+ row_num = seat_status.shape[0]
+ col_num = seat_status.shape[1]
+ rotation = np.zeros((row_num,col_num),dtype=object)
+
+
+ for i in range(row_num):
+   x = (i+(exam_week)) %row_num # new row
+   for j in range(col_num):
+     rotation[x][j] = seat_status[i][j]
+ print_matrix(rotation)
+
+
+ for i in range(row_num): #"AA" er jonno
+    for j in range(col_num):
+      if rotation[i][j]=="AA" :
+        return i
+
+
+Assignment task 2:
+
+
+def compress_matrix(mat):
+ row = mat.shape[0]
+ col= mat.shape[1]
+
+
+ row2= row//2
+ col2= col//2
+<a name="0"></a><font color="#FF0000"><a href="match26-1.html#0" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_16.gif"/></a>
+
+ matrix2= np.zeros((row2, col2),dtype=object)
+
+
+ for i in range(0,row,2):
+    for j in range(0,col,2):
+      sum = mat[i][j] + mat[i+1] [j] +mat [i][j+1]+ mat[i+1][j+1]
+      matrix2[i//2][j//2] = sum #new matrix inputs
+
+
+ return matrix2
+</font>
+
+Assignment task 3:
+
+
+def play_game(arena):
+ row = arena.shape[0]
+ col = arena.shape[1]
+ points = 0
+
+
+ for x in range(row):
+   for y in range(col):
+<a name="1"></a><font color="#00FF00"><a href="match26-1.html#1" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_13.gif"/></a>
+
+     if arena[x][y]% 50 ==0:   #player check
+       if x-1 &gt;= 0 and arena[x-1][y] == 2:
+         points= points+2     # up check point
+
+
+       if x+1 &lt; row and arena[x+1][y] ==2:
+         points = points+2.    #down point check
+</font>
+
+<a name="2"></a><font color="#0000FF"><a href="match26-1.html#2" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_10.gif"/></a>
+
+       if y-1 &gt;= 0 and arena[x][y-1] ==2:
+         points = points+2     #left check
+
+
+       if y+1&lt; col and arena[x][y+1] == 2:
+         points = points+2     #right check
+</font>
+
+ print(f'Points Gained:{points}.')
+ if points &gt;= 10:
+   print("Your team has survived the game")
+ else :
+   print("Your team is out")
+________________
+
+
+Assignment task 4:
+
+
+def rotate_secret(board):
+   temp = len(board) #row number    
+  
+   layers = temp // 2
+  
+   for current in range(layers):
+       rotation = layers - current
+      
+       first = current    #index
+       last = temp - 1 - current</pre>
+</body>
+</html>

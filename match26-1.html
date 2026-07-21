@@ -1,0 +1,179 @@
+<html>
+<head>
+<title>A1_Sec20_22301544---SAMRAT-SADEKIN.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec08_22299403---JUBAIR-AHMED.txt<p></p><pre>
+﻿Task 1
+
+
+
+
+def row_rotation(exam_week, seat_status):
+  m = len(seat_status)
+  n = len(seat_status[0])
+  rot = (exam_week - 1) % m
+  aa_row = -1
+  for i in range(m):
+    for j in range(n):
+      if seat_status[i][j] == 'AA':
+        aa_row = i
+
+
+  for i in range(m):
+    src = (i - rot) % m
+    print_matrix(np.array([seat_status[src]]))
+  new_row = (aa_row + rot) % m
+  return new_row + 1
+
+
+#DO NOT CHANGE THE CODE BELOW
+seat_status = np.array([[ 'A' , 'B' , 'C' , 'D' , 'E'],
+                  ['F' , 'G' , 'H' , 'I' , 'J'],
+                  ['K' , 'L' , 'M' , 'N' , 'O'],
+                  ['P' , 'Q' , 'R' , 'S' , 'T'],
+                  ['U' , 'V' , 'W' , 'X' , 'Y'],
+                  ['Z' , 'AA' , 'BB' , 'CC' , 'DD']])
+exam_week=3
+print_matrix(seat_status)
+print()
+
+
+row_number=row_rotation(exam_week, seat_status) print(f'Your friend AA will be on row {row_number}')
+Task 2
+def compress_matrix(mat):
+  row = len(mat)
+  col = len(mat[0])
+<a name="0"></a><font color="#FF0000"><a href="match26-0.html#0" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_8.gif"/></a>
+
+  result = np.zeros((row // 2, col // 2), dtype=int)
+  for i in range(0, row, 2):
+    for j in range(0, col, 2):
+      block_sum = mat[i][j] + mat[i + 1][j] + mat[i][j + 1] + mat[i + 1][j + 1]
+      result[i // 2][j // 2] = block_sum
+  return result
+</font>
+
+#DO NOT CHANGE THE CODE BELOW
+matrix=np.array([[1,2,3,4],
+                 [5,6,7,8],
+                 [1,3,5,2],
+                 [-2,0,6,-3]
+                 ])
+print_matrix(matrix)
+print("\n..............................\n")
+returned_array=compress_matrix(matrix)
+print_matrix(returned_array)
+Task 3
+
+
+
+
+def play_game(arena):
+  row = len(arena)
+  col = len(arena[0])
+  points = 0
+  for i in range(row):
+    for j in range(col):
+<a name="1"></a><font color="#00FF00"><a href="match26-0.html#1" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_7.gif"/></a>
+
+      if arena[i][j] != 0 and arena[i][j] % 50 == 0:   #
+        if i - 1 &gt;= 0 and arena[i - 1][j] == 2:        # up
+          points = points + 2
+        if i + 1 &lt; row and arena[i + 1][j] == 2:       # down
+          points = points + 2
+</font><a name="2"></a><font color="#0000FF"><a href="match26-0.html#2" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_5.gif"/></a>
+
+        if j - 1 &gt;= 0 and arena[i][j - 1] == 2:        # left
+          points = points + 2
+        if j + 1 &lt; col and arena[i][j + 1] == 2:       # right
+          points = points + 2
+</font>  if points &gt;= 10:
+    print(f"Points Gained: {points}. Your team has survived the game.")
+  else:
+    print(f"Points Gained: {points}. Your team is out.")
+
+
+#DO NOT CHANGE THE CODE BELOW
+arena=np.array([[0,2,2,0],
+                [50,1,2,0],
+                [2,2,2,0],
+                [1,100,2,0]
+                ])
+print_matrix(arena)
+play_game(arena)
+#This should print
+#Points Gained: 6. Your team is out.
+print("\n..............................\n")
+arena=np.array([[0,2,2,0,2],
+                [1,50,2,1,100],
+                [2,2,2,0,2],
+                [0,200,2,0,0]
+                ])
+print_matrix(arena)
+play_game(arena)
+Task 4
+
+
+def ring_coord(t, s, idx):
+  if idx &lt;= s - 1:
+    return (t, t + idx)
+  elif idx &lt;= 2 * (s - 1):
+    return (t + (idx - (s - 1)), t + s - 1)
+  elif idx &lt;= 3 * (s - 1):                      # bottom edge
+    return (t + s - 1, t + s - 1 - (idx - 2 * (s - 1)))
+  else:                                         # left edge
+    return (t + s - 1 - (idx - 3 * (s - 1)), t)
+
+
+def rotate_secret(board):
+  n = len(board)
+  total_layers = n // 2
+  for t in range(total_layers):                 # t = 0
+    s = n - 2 * t
+    L = 4 * (s - 1)
+    rotations = total_layers - t
+    for _ in range(rotations):
+      lr, lc = ring_coord(t, s, L - 1)
+      last_val = board[lr][lc]
+      for i in range(L - 1, 0, -1):
+        r1, c1 = ring_coord(t, s, i)
+        r0, c0 = ring_coord(t, s, i - 1)
+        board[r1][c1] = board[r0][c0]
+      fr, fc = ring_coord(t, s, 0)
+      board[fr][fc] = last_val
+  message = ""
+  for i in range(n):
+    for j in range(n):
+      message = message + str(board[i][j])
+  print(message)
+
+
+#DO NOT CHANGE THE CODE BELOW
+board=np.array([
+    ['T','A','U','S'],
+    ['A','R','I','.'],
+    ['D','T','T','N'],
+    ['S','C','F','U']
+])
+print("Given Matrix#1")
+print_matrix(board)
+print("Your Result:")
+rotate_secret(board) #This should print DATASTRUCTISFUN.
+print_matrix(board) #This should print the returned modified matrix
+print("\n..............................\n")
+board=np.array([
+    ['O','R','I','R','N','P'],
+    ['G','S','A','A','L','R'],
+    ['L','M','N','O','N','Y'],
+    ['A','H','U','O','O','P'],
+    ['T','F','C','T','H','S'],
+    ['E','D','Y','O','C','K']
+])
+print("Given Matrix#2")
+print_matrix(board)
+print("Your Result:")
+rotate_secret(board) print_matrix(board)</pre>
+</body>
+</html>

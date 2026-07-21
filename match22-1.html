@@ -1,0 +1,119 @@
+<html>
+<head>
+<title>A1_Sec01_24301384---AREFIN-AHMED.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec20_23201610---TAWFIQUR-RAHMAN-KHAN-MAJLISH.txt<p></p><pre>
+task1:
+
+def row_rotation(exam_week, seat_status):
+    numrows = len(seat_status)
+    shift = (exam_week - 1) % numrows
+
+    aa_row_index = 0
+    for r in range(numrows):
+        if "AA" in seat_status[r]:
+            aa_row_index = (r + shift) % numrows
+            print(aa_row_index, numrows )
+            break
+
+    for i in range(numrows):
+        ogrowidx = (i - shift) % numrows
+        rowstr = " | ".join(seat_status[ogrowidx])
+        print(f"| {rowstr} |")
+
+    return aa_row_index + 1
+
+task2:
+
+<a name="1"></a><font color="#00FF00"><a href="match22-0.html#1" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_12.gif"/></a>
+
+def compress_matrix(mat):
+    ogrows = len(mat)
+    ogcols = len(mat[0])
+
+    newrows = ogrows // 2
+    newcols = ogcols // 2
+
+    compressed = np.zeros((newrows, newcols), dtype=int)
+
+    for i in range(newrows):
+        for j in range(newcols):
+
+            orig_i = i * 2
+            orig_j = j * 2
+
+            block_sum = (mat[orig_i][orig_j] +
+</font>                         mat[orig_i + 1][orig_j] +
+                         mat[orig_i][orig_j + 1] +
+                         mat[orig_i + 1][orig_j + 1])
+
+            compressed[i][j] = block_sum
+
+    return compressed
+
+task3:
+
+def play_game(arena):
+    numrows = len(arena)
+    numcols = len(arena[0])
+    total_points = 0
+    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+
+    for r in range(numrows):
+        for c in range(numcols):
+            if arena[r][c] &gt; 0 and arena[r][c] % 50 == 0: 
+                for dr, dc in directions:
+                    neighbor_r = r + dr
+                    neighbor_c = c + dc
+
+                    if 0 &lt;= neighbor_r &lt; numrows and 0 &lt;= neighbor_c &lt; numcols:
+                        if arena[neighbor_r][neighbor_c] == 2:
+                            total_points += 2
+
+    if total_points &gt;= 10:
+        print(f"Points Gained: {total_points}. Your team has survived the game.")
+    else:
+        print(f"Points Gained: {total_points}. Your team is out.")
+
+task4:
+
+def shift_layer_once(board, layer, n):
+    top, left = layer, layer
+    bottom, right = n - 1 - layer, n - 1 - layer
+<a name="0"></a><font color="#FF0000"><a href="match22-0.html#0" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_21.gif"/></a>
+
+    temp = board[top][left]
+
+    for r in range(top, bottom):
+        board[r][left] = board[r + 1][left]
+
+    for c in range(left, right):
+        board[bottom][c] = board[bottom][c + 1]
+
+    for r in range(bottom, top, -1):
+        board[r][right] = board[r - 1][right]
+
+    for c in range(right, left + 1, -1):
+        board[top][c] = board[top][c - 1]
+
+    board[top][left + 1] = temp
+</font>
+def rotate_secret(board):
+    n = len(board)
+    total_layers = n // 2
+
+    for layer in range(total_layers):
+        rotations = total_layers - layer
+        for _ in range(rotations):
+            shift_layer_once(board, layer, n)
+
+    message = ""
+    for r in range(n):
+        for c in range(n):
+            message += board[r][c]
+
+    print(message)</pre>
+</body>
+</html>

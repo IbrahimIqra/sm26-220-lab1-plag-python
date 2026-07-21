@@ -1,0 +1,132 @@
+<html>
+<head>
+<title>A1_Sec20_22201775---TASNEEM-AHAMED-KOTHA.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec20_22201775---TASNEEM-AHAMED-KOTHA.txt<p></p><pre>
+<a name="2"></a><font color="#0000FF"><a href="match21-1.html#2" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_4.gif"/></a>
+
+﻿Assignment task-1
+
+
+
+
+def row_rotation(exam_week, seat_status):
+ #To Do
+   ro = len(seat_status)
+   col = len(seat_status[0])
+   shift = (exam_week - 1) % ro
+   aa_row = None
+</font>   for i in range(ro):
+       if "AA" in seat_status[i]:
+           aa_row = i
+           break
+   new_aa_row = (aa_row + shift) % ro
+
+
+   for i in range(ro):
+       actual_row = (i - shift) % ro
+       print("| " + " | ".join(seat_status[actual_row]) + " |")
+   return new_aa_row + 1
+   
+
+
+
+
+Assignment task- 2
+
+
+ def compress_matrix(mat):
+   result = []
+<a name="1"></a><font color="#00FF00"><a href="match21-1.html#1" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_6.gif"/></a>
+
+   ro=len(mat)
+   col=len(mat[0])
+   newMat=np.zeros((ro//2,col//2),dtype=int)
+   for i in range(0, ro, 2):
+       for j in range(0, col, 2):
+</font>           newMat[i//2][j//2] = (
+               mat[i][j] +
+               mat[i][j+1] +
+               mat[i+1][j] +
+               Mat[i+1][j+1]
+           )
+   return newMat
+
+
+ 
+
+
+
+
+
+
+Assignment task- 3
+
+
+def play_game(arena):
+   ro = len(arena)
+   col = len(arena[0])
+   total_points = 0
+
+
+   directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+
+
+   for i in range(ro):
+       for j in range(col):
+           if arena[i][j] &gt; 0 and arena[i][j] % 50 == 0:
+               for dr, dc in directions:
+                   ni, nj = i + dr, j + dc
+
+
+                   if 0 &lt;= ni &lt; ro and 0 &lt;= nj &lt; col:
+                       if arena[ni][nj] == 2:
+                           total_points += 2
+
+
+   if total_points &gt;= 10:
+       return f"Points Gained: {total_points}. Your team has survived the game."
+   else:
+       return f"Points Gained: {total_points}. Your team is out."
+
+
+
+
+
+
+  
+
+
+task=4
+
+
+def rotate_secret(board):
+    n = len(board)
+    lay = n // 2
+    def rotate_layer(layer):
+        first = layer
+        last = n - layer - 1
+<a name="0"></a><font color="#FF0000"><a href="match21-1.html#0" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_22.gif"/></a>
+
+        prev = board[first+1][first]
+        for i in range(first, last+1):
+            board[first][i], prev = prev, board[first][i]
+        for i in range(first+1, last+1):
+            board[i][last], prev = prev, board[i][last]
+        for i in range(last-1, first-1, -1):
+            board[last][i], prev = prev, board[last][i]
+        for i in range(last-1, first, -1):
+            board[i][first], prev = prev, board[i][first]
+</font>    for layer in range(lay-1, -1, -1):
+        rotations = (lay - layer)
+        for _ in range(rotations):
+            rotate_layer(layer)
+    result = ""
+    for i in range(n):
+        for j in range(n):
+            result += board[i][j]
+    print(result)</pre>
+</body>
+</html>

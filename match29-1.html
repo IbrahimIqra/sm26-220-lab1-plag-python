@@ -1,0 +1,107 @@
+<html>
+<head>
+<title>A1_Sec06_23301627---SADIK-ZAMAN.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec07_23121015---MD.-ZESAN-HOSSAIN-ZAHIN.txt<p></p><pre>
+Assignment Task 1
+
+def row_rotation(exam_week, seat_status):
+  r, c = seat_status.shape 
+#r=row, c= col
+  rota = (exam_week - 1) % r
+  tempo = np.array([None] * c)
+  for k in range(rota):
+    for j in range(c):
+      tempo[j] = seat_status[r - 1][j]
+    for i in range(r - 1, 0, -1):
+      for j in range(c):
+        seat_status[i][j] = seat_status[i - 1][j]
+    for j in range(c):
+      seat_status[0][j] = tempo[j]
+  print_matrix(seat_status)
+  for i in range(r):
+    for j in range(c):
+      if seat_status[i][j] == "AA":
+        return i + 1
+
+Assignment Task 2
+def compress_matrix(mat):
+  r, c = mat.shape
+  new_r = r// 2
+  new_c = c// 2
+  comprsd = np.zeros((new_r, new_c), dtype=int)
+  rn = 0
+  for i in range(0, r, 2):
+    cn = 0
+    for j in range(0, c, 2):
+      tot = 0
+      tot = tot + mat[i][j]
+      tot = tot + mat[i][j+1]
+      tot = tot + mat[i+1][j]
+      tot= tot + mat[i+1][j+1]
+      comprsd[rn][cn] = tot
+      cn = cn + 1
+    rn = rn + 1
+  return comprsd
+
+<a name="1"></a><font color="#00FF00"><a href="match29-0.html#1" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_4.gif"/></a>
+
+Assignment Task 3
+def play_game(arena):
+  r, c= arena.shape
+  pts = 0
+  for i in range(r):
+    for j in range(c):
+      if arena[i][j] &gt;= 50 and arena[i][j] % 50 == 0:
+</font>        if i &gt; 0:
+          if arena[i-1][j] == 2:
+            pts = pts + 2
+        if i &lt; r-1:
+          if arena[i+1][j] == 2:
+            pts = pts + 2
+        if j &gt; 0:
+          if arena[i][j-1] == 2:
+            pts = pts + 2
+        if j &lt; c-1:
+          if arena[i][j+1] == 2:
+            pts = pts + 2
+  if pts &gt;= 10:
+    print("Points Gained:", pts, end="")
+    print(". Your team has survived the game.")
+  else:
+    print("Points Gained:", pts, end="")
+    print(". Your team is out.")
+
+Assignment Task 4
+def rotate_secret(board):
+  a = len(board)
+  lyrs = a // 2
+  for lyr in range(lyrs - 1, -1, -1):
+    frst = lyr
+    lst = a - lyr - 1
+    rota = lyrs - lyr
+    for r in range(rota):
+      top = frst
+      lt = frst
+      btm = lst
+      rt = lst
+<a name="0"></a><font color="#FF0000"><a href="match29-0.html#0" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_21.gif"/></a>
+
+      tempo = board[top][lt]
+      for i in range(top, btm):
+        board[i][lt] = board[i + 1][lt]
+      for j in range(lt, rt):
+        board[btm][j] = board[btm][j + 1]
+      for i in range(btm, top, -1):
+        board[i][rt] = board[i - 1][rt]
+      for j in range(rt, lt + 1, -1):
+        board[top][j] = board[top][j - 1]
+      board[top][lt + 1] = tempo
+  for i in range(a):
+    for j in range(a):
+      print(board[i][j], end="")
+</font>  print()</pre>
+</body>
+</html>

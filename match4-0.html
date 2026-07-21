@@ -1,0 +1,261 @@
+<html>
+<head>
+<title>A1_Sec12_22101447---SHOWRAV-SUTRADHAR.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec12_22101447---SHOWRAV-SUTRADHAR.txt<p></p><pre>
+﻿Assignment 01:
+
+
+def row_rotation(exam_week, seat_status):
+   
+    row = len(seat_status)
+    col = len(seat_status[0])
+
+
+    # Number of downward rotations needed
+    rotations = exam_week - 1
+
+
+    while rotations &gt; 0:
+        # Store the last row
+        temp = np.array([None] * col)
+        j = 0
+        while j &lt; col:
+            temp[j] = seat_status[row - 1][j]
+            j += 1
+
+
+        # Shift all rows downward
+        i = row - 1
+        while i &gt; 0:
+            j = 0
+            while j &lt; col:
+                seat_status[i][j] = seat_status[i - 1][j]
+                j += 1
+            i -= 1
+
+
+        # Put the saved last row at the top
+        j = 0
+        while j &lt; col:
+            seat_status[0][j] = temp[j]
+            j += 1
+
+
+        rotations -= 1
+
+
+    # Print the rotated matrix and find AA's row
+    aa_row = 0
+    i = 0
+    while i &lt; row:
+        j = 0
+        while j &lt; col:
+            if seat_status[i][j] == "AA":
+                aa_row = i + 1      
+            j += 1
+        i += 1
+
+
+    print_matrix(seat_status)
+    return aa_row
+
+
+
+
+
+
+
+
+
+
+Assignment 02:
+
+
+def compress_matrix(mat):
+    row = len(mat)
+    col = len(mat[0])
+
+
+    # Create the compressed matrix
+    compressed = np.zeros((row // 2, col // 2), dtype=int)
+
+
+    r = 0
+    i = 0
+    while i &lt; row:
+        c = 0
+        j = 0
+        while j &lt; col:
+            compressed[r][c] = (
+                mat[i][j]
+                + mat[i][j + 1]
+                + mat[i + 1][j]
+                + mat[i + 1][j + 1]
+            )
+            c += 1
+            j += 2
+        r += 1
+        i += 2
+
+
+    return compressed
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Assignment : 03
+
+
+def play_game(arena):
+    row = len(arena)
+    col = len(arena[0])
+
+
+    points = 0
+
+
+    i = 0
+    while i &lt; row:
+        j = 0
+        while j &lt; col:
+
+
+            # A player is represented by multiples of 50
+<a name="1"></a><font color="#00FF00"><a href="match4-1.html#1" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_12.gif"/></a>
+
+            if arena[i][j] &gt;= 50 and arena[i][j] % 50 == 0:
+
+
+                # Up
+                if i - 1 &gt;= 0 and arena[i-1][j] == 2:
+                    points += 2
+
+
+                # Down
+                if i + 1 &lt; row and arena[i+1][j] == 2:
+                    points += 2
+
+
+                # Left
+                if j - 1 &gt;= 0 and arena[i][j-1] == 2:
+                    points += 2
+
+
+                # Right
+                if j + 1 &lt; col and arena[i][j+1] == 2:
+                    points += 2
+</font>
+
+            j += 1
+        i += 1
+
+
+    if points &gt;= 10:
+        print("Points Gained:", points, ". Your team has survived the game.", sep="")
+    else:
+        print("Points Gained:", points, ". Your team is out.", sep="")
+
+
+
+
+
+
+
+
+
+
+Assignment : 04
+
+
+
+
+def rotate_secret(board):
+    n = len(board)
+    layers = n // 2
+
+
+    # Process from inner layer to outer layer
+    for layer in range(layers - 1, -1, -1):
+
+
+        top = layer
+        left = layer
+        bottom = n - 1 - layer
+        right = n - 1 - layer
+
+
+        # Number of clockwise rotations for this layer
+        rotations = layers - layer
+
+
+<a name="0"></a><font color="#FF0000"><a href="match4-1.html#0" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_18.gif"/></a>
+
+        while rotations &gt; 0:
+
+
+            # Rotate one step clockwise
+            temp = board[top][left]
+
+
+            # Left column (bottom -&gt; top)
+            i = top
+            while i &lt; bottom:
+                board[i][left] = board[i + 1][left]
+                i += 1
+
+
+            # Bottom row (right -&gt; left)
+            j = left
+            while j &lt; right:
+                board[bottom][j] = board[bottom][j + 1]
+                j += 1
+
+
+            # Right column (top -&gt; bottom)
+            i = bottom
+            while i &gt; top:
+                board[i][right] = board[i - 1][right]
+                i -= 1
+
+
+            # Top row (left -&gt; right)
+            j = right
+            while j &gt; left + 1:
+                board[top][j] = board[top][j - 1]
+                j -= 1
+
+
+            board[top][left + 1] = temp
+</font>
+
+            rotations -= 1
+
+
+    # Print the recovered message
+<a name="2"></a><font color="#0000FF"><a href="match4-1.html#2" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_3.gif"/></a>
+
+    i = 0
+    while i &lt; n:
+        j = 0
+        while j &lt; n:
+            print(board[i][j], end="")
+            j += 1
+        i += 1
+</font>    print()</pre>
+</body>
+</html>

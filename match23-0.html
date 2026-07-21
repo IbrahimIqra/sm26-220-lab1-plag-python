@@ -1,0 +1,116 @@
+<html>
+<head>
+<title>A1_Sec01_23301505---TASNUVA-RAHMAN.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec01_23301505---TASNUVA-RAHMAN.txt<p></p><pre>
+#1
+
+def row_rotation(exam_week, seat_status):
+  total_rows =len(seat_status)
+  for i in range(exam_week-1):
+    row_in_last =[]
+    for x in seat_status[total_rows-1]:
+      row_in_last.append(x)
+    for j in range(total_rows-1,0,-1):
+      seat_status[j]= seat_status[j-1]
+    seat_status[0] =row_in_last
+  for row in seat_status:
+    print(row)
+  for k in range(total_rows):
+    if "AA" in seat_status[k]:
+      return k+1
+
+
+
+#2
+
+ef compress_matrix(mat):
+  comp = []
+  for row in range(0,len(mat), 2):
+    comp_row = []
+    for col in range(0,len(mat[0]),2):
+<a name="1"></a><font color="#00FF00"><a href="match23-1.html#1" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_6.gif"/></a>
+
+      total = mat[row][col] +mat[row][col+1]+ mat[row+1][col]+mat[row+1][col+1]
+</font>      comp_row.append(total)
+    comp.append(comp_row)
+  return np.array(comp)
+
+#3
+
+def play_game(arena):
+
+    gained_points = 0
+
+    for row in range(len(arena)):
+        for col in range(len(arena[0])):
+            if arena[row][col] % 50 == 0 and arena[row][col] != 0:
+<a name="2"></a><font color="#0000FF"><a href="match23-1.html#2" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_4.gif"/></a>
+
+                point = 0
+
+                if col&gt; 0:
+                    if arena[row][col-1]== 2:
+                        point+=1
+                if col &lt;len(arena[0])- 1:
+</font>                    if arena[row][col+1] == 2:
+                        point+=1
+                if row &gt; 0:
+                    if arena[row-1][col]==2:
+                        point+=1
+                if row&lt;len(arena)-1:
+                    if arena[row+1][col] ==2:
+                        point+=1
+
+                point =point*2
+                gained_points += point
+
+    if gained_points &gt;= 10:
+        print(f"Points Gained: {gained_points}. Your team has survived the game.")
+    else:
+        print(f"Points Gained: {gained_points}. Your team is out.")
+
+
+
+#4
+
+
+def rotate_once(mat, row_st,row_end, col_st, col_end):
+<a name="0"></a><font color="#FF0000"><a href="match23-1.html#0" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_21.gif"/></a>
+
+    save = board[row_st][col_st]
+
+    for i in range(row_st,row_end):
+        board[i][col_st]= board[i+1][col_st]
+    for i in range(col_st,col_end):
+        board[row_end][i] = board[row_end][i+1]
+    for i in range(row_end, row_st,-1):
+        board[i][col_end] = board[i-1][col_end]
+    for i in range(col_end, col_st+1,-1):
+        board[row_st][i] =board[row_st][i-1]
+
+    board[row_st][col_st+1] = save
+</font>
+def rotate_secret(board):
+    total_layer = len(board) // 2
+    for i in range(total_layer - 1,-1,-1):
+      row_st = i
+      row_end = len(board) -i-1
+      col_st = i
+      col_end = len(board)- i -1
+
+      total_rotate = total_layer-i
+
+      for j in range(total_rotate):
+        rotate_once(board, row_st,row_end, col_st,col_end)
+
+    for row in range(len(board)):
+        for col in range(len(board)):
+            print(board[row][col], end="")
+    print()
+
+</pre>
+</body>
+</html>

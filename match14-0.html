@@ -1,0 +1,163 @@
+<html>
+<head>
+<title>A1_Sec18_22301635---MAHMUDA-ALAM.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec18_22301635---MAHMUDA-ALAM.txt<p></p><pre>
+﻿Assignment Task 1
+
+
+import numpy as np
+def row_rotation(exam_week, seat_status):
+    M = len(seat_status)     
+    N = len(seat_status[0])  
+    aa_row = -1
+    aa_col = -1
+    for i in range(M):
+        for j in range(N):
+            if seat_status[i][j] == 'AA':
+                aa_row = i
+                aa_col = j
+                break
+        if aa_row != -1:
+            break
+    current_row = aa_row
+    for week in range(1, exam_week):
+        current_row = current_row + 1
+        if current_row == M:
+            current_row = 0
+    for i in range(M):
+        original_row_idx = (i + aa_row - current_row)
+        if original_row_idx &lt; 0:
+            original_row_idx = original_row_idx + M
+        elif original_row_idx &gt;= M:
+            original_row_idx = original_row_idx % M
+        print("| ", end="")
+        for j in range(N):
+            print(seat_status[original_row_idx][j], end="  |  " if j &lt; N-1 else "  | ")
+        print()
+    return current_row
+def print_matrix(matrix):
+    M = len(matrix)
+    N = len(matrix[0])
+    for i in range(M):
+        print("| ", end="")
+        for j in range(N):
+            print(matrix[i][j], end="  |  " if j &lt; N-1 else "  | ")
+        print()
+
+
+
+
+
+
+Assignment Task 2
+
+
+import numpy as np
+def compress_matrix(mat):
+    rows = len(mat)
+    cols = len(mat[0])
+    compressed_list = []
+    for i in range(rows // 2):
+        row = []
+        for j in range(cols // 2):
+            row.append(0)
+        compressed_list.append(row)
+    for i in range(0, rows, 2):
+        for j in range(0, cols, 2):
+<a name="1"></a><font color="#00FF00"><a href="match14-1.html#1" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_4.gif"/></a>
+
+            block_sum = mat[i][j] + mat[i+1][j] + mat[i][j+1] + mat[i+1][j+1]
+</font>            compressed_list[i // 2][j // 2] = block_sum
+    return np.array(compressed_list)
+def print_matrix(mat):
+    for row in mat:
+        for element in row:
+            print(f"| {element} ", end="")
+        print("|")
+
+
+
+
+
+
+Assignment Task 3
+
+
+import numpy as np
+def play_game(arena):
+    M = len(arena)        
+<a name="2"></a><font color="#0000FF"><a href="match14-1.html#2" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_3.gif"/></a>
+
+    N = len(arena[0])     
+    total_points = 0
+    for i in range(M):
+        for j in range(N):
+            current_value = arena[i][j]
+            if current_value &gt; 0 and current_value % 50 == 0:
+</font>                if i - 1 &gt;= 0:
+                    if arena[i - 1][j] == 2:
+                        total_points = total_points + 2
+                if i + 1 &lt; M:
+                    if arena[i + 1][j] == 2:
+                        total_points = total_points + 2
+                if j - 1 &gt;= 0:
+                    if arena[i][j - 1] == 2:
+                        total_points = total_points + 2
+                if j + 1 &lt; N:
+                    if arena[i][j + 1] == 2:
+                        total_points = total_points + 2
+    if total_points &gt;= 10:
+        print(f"Points Gained: {total_points}. Your team has survived the game.")
+    else:
+        print(f"Points Gained: {total_points}. Your team is out.")
+def print_matrix(matrix):
+    for row in matrix:
+        print("| ", end="")
+        for elem in row:
+            print(elem, end=" \t| ")
+        print()
+
+
+
+
+
+
+
+
+Assignment Task 4
+
+
+import numpy as np
+def rotate_secret(board):
+    N = len(board)
+    total_layers = N // 2
+    for layer in range(total_layers - 1, -1, -1):
+        rotations = (total_layers - 1) - layer + 1
+<a name="0"></a><font color="#FF0000"><a href="match14-1.html#0" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_16.gif"/></a>
+
+        top = layer
+        bottom = N - 1 - layer
+        left = layer
+        right = N - 1 - layer
+        for _ in range(rotations):
+            for i in range(right - left):
+                temp = board[top][left + i]
+                board[top][left + i] = board[bottom - i][left]
+                board[bottom - i][left] = board[bottom][right - i]
+                board[bottom][right - i] = board[top + i][right]
+                board[top + i][right] = temp
+    for r in range(N):
+        for c in range(N):
+            print(board[r][c], end="")
+</font>    print()
+def print_matrix(matrix):
+    for row in matrix:
+        print("| ", end="")
+        for elem in row:
+            print(elem, end=" | ")
+        print()</pre>
+</body>
+</html>

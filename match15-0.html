@@ -1,0 +1,95 @@
+<html>
+<head>
+<title>A1_Sec03_22201322---ASHROFI-ZAMAN-SIAM.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec03_22201322---ASHROFI-ZAMAN-SIAM.txt<p></p><pre>
+task 1
+def row_rotation(exam_week, seat_status):
+    rows = len(seat_status)
+    cols = len(seat_status[0])
+    shift = (exam_week - 1) % rows
+    rotated = [[None for j in range(cols)] for i in range(rows)]
+    for i in range(rows):
+        for j in range(cols):
+            new_row = (i + shift) % rows
+            rotated[new_row][j] = seat_status[i][j]
+    for i in range(rows):
+        for j in range(cols):
+            print(rotated[i][j], end=" ")
+        print()
+    for i in range(rows):
+        for j in range(cols):
+            if rotated[i][j] == "AA":
+                print("Your friend AA will be on row", i + 1)
+                return i + 1
+task 2
+def compress_matrix(mat):
+    rows = len(mat)
+    cols = len(mat[0])
+<a name="2"></a><font color="#0000FF"><a href="match15-1.html#2" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_4.gif"/></a>
+
+    compressed = np.zeros((rows//2, cols//2), dtype=int)
+    
+    for i in range(0, rows, 2):
+        for j in range(0, cols, 2):
+            block_sum = (mat[i][j] + 
+                         mat[i+1][j] + 
+</font><a name="3"></a><font color="#00FFFF"><a href="match15-1.html#3" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_3_4.gif"/></a>
+
+                         mat[i][j+1] + 
+                         mat[i+1][j+1])            
+            compressed[i//2][j//2] = block_sum
+    return compressed
+</font>task 3
+<a name="1"></a><font color="#00FF00"><a href="match15-1.html#1" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_5.gif"/></a>
+
+def play_game(arena):
+    rows = len(arena)
+    cols = len(arena[0])
+    total_points = 0
+    for i in range(rows):
+        for j in range(cols):
+            if arena[i][j] != 0 and arena[i][j] % 50 == 0:
+</font><a name="0"></a><font color="#FF0000"><a href="match15-1.html#0" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_17.gif"/></a>
+
+                if i-1 &gt;= 0 and arena[i-1][j] == 2:
+                    total_points += 2
+                if i+1 &lt; rows and arena[i+1][j] == 2:
+                    total_points += 2
+                if j-1 &gt;= 0 and arena[i][j-1] == 2:
+                    total_points += 2
+                if j+1 &lt; cols and arena[i][j+1] == 2:
+                    total_points += 2
+    print("Points Gained:", total_points, end=". ")
+
+    if total_points &gt;= 10:
+        print("Your team has survived the game.")
+</font>    else:
+        print("Your team is out.")
+task 4
+def rotate_secret(board):
+    n = len(board)
+    layers = n // 2
+    for layer in range(layers - 1, -1, -1):
+        first = layer
+        last = n - 1 - layer
+        rotations = layers - layer   
+        for _ in range(rotations):
+            prev = board[first+1][first]
+            for i in range(first, last+1):
+                board[first][i], prev = prev, board[first][i]
+            for i in range(first+1, last+1):
+                board[i][last], prev = prev, board[i][last]
+            for i in range(last-1, first-1, -1):
+                board[last][i], prev = prev, board[last][i]
+            for i in range(last-1, first, -1):
+                board[i][first], prev = prev, board[i][first]
+    message = ""
+    for i in range(n):
+        for j in range(n):
+            message += board[i][j]
+    print(message)</pre>
+</body>
+</html>

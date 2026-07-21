@@ -1,0 +1,62 @@
+<html>
+<head>
+<title>A1_Sec20_22201685---NUSRAT-TABASSUM-PONNO.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec13_23101206---SAIMOOM-ISLAM-JOHAN.txt<p></p><pre>
+//Assignment 1
+//Name: Saimoom Islam Johan
+//Id:23101206
+//Section:13
+//Course: CSE220
+//Language: python
+
+//Task 2
+
+<a name="1"></a><font color="#00FF00"><a href="match24-0.html#1" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_11.gif"/></a>
+
+def compress_matrix(mat):
+  R=len(mat)
+  C=len(mat[0])
+
+  nR=R//2
+  nC=C//2
+
+  D=np.zeros((nR,nC),dtype=int)
+
+  for i in range(0,R,2):
+</font>    for j in range(0,C,2):
+      b_sum=mat[i][j]+mat[i][j+1]+mat[i+1][j]+mat[i+1][j+1]
+      D[i//2][j//2]=b_sum
+  return D
+
+
+//Task 3
+<a name="0"></a><font color="#FF0000"><a href="match24-0.html#0" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_46.gif"/></a>
+
+def play_game(arena):
+  R=len(arena)
+  C=len(arena[0])
+
+  tp=0
+  
+  for i in range(R):
+    for j in range(C):
+      if arena[i][j]%50==0 and arena[i][j]!=0:
+        if i-1&gt;=0 and arena[i-1][j]==2:
+          tp+=2
+        if i+1&lt;R and arena[i+1][j]==2:
+          tp+=2
+        if j-1&gt;=0 and arena[i][j-1]==2:
+          tp+=2
+        if j+1&lt;C and arena[i][j+1]==2:
+          tp+=2    
+</font>
+  print("Pointed Gained:",tp,end=".")
+  if(tp&gt;=10):
+    print("Your team has survived the game",end=".")
+  else:
+    print("Your team is out.")  </pre>
+</body>
+</html>

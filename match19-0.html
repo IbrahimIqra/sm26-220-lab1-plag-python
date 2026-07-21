@@ -1,0 +1,87 @@
+<html>
+<head>
+<title>A1_Sec12_22301200---MAIMUNA-IBRAHIM-CRISTY.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec12_22301200---MAIMUNA-IBRAHIM-CRISTY.txt<p></p><pre>
+﻿ASSIGNMENT 1
+
+
+HOMEWORK
+
+
+TASK 1 
+
+
+import numpy as np
+
+
+def print_matrix(matrix):
+ for row in matrix:
+   print (" ".join(row))
+
+
+def row_rotation (exam_week,seat_status):
+ row, col = seat_status.shape
+  rotation = exam_week -1
+ result = np.roll (seat_status, rotation,axis = 0)
+ print_matrix(result)
+
+
+ for i in range (row):
+   for j in result [i]:
+     if j == "AA":
+       return i + 1
+TASK 2 
+
+
+def compress_matrix(mat):
+ row, col = mat.shape
+<a name="0"></a><font color="#FF0000"><a href="match19-1.html#0" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_24.gif"/></a>
+
+ temp = np.zeros ((row//2 , col//2), dtype=int)
+  for i in range (0, row ,2):
+   for j in range (0, col , 2):
+    sum = mat[i][j] + mat[i+1][j] + mat[i][j+1] + mat[i+1][j+1]
+    temp[i//2][j//2] = sum
+  return temp
+</font>TASK 3
+
+
+def play_game(arena):
+
+
+ total_sum = 0
+ row, col = arena.shape
+<a name="1"></a><font color="#00FF00"><a href="match19-1.html#1" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_16.gif"/></a>
+
+ for i in range(row):
+   for j in range(col):
+     if arena[i][j] != 0 and arena[i][j] % 50 == 0:
+      
+       if (i-1) &gt;= 0 and arena [i-1][j] == 2:
+         total_sum = total_sum + 2
+</font><a name="2"></a><font color="#0000FF"><a href="match19-1.html#2" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_13.gif"/></a>
+
+
+
+       if (j-1) &gt;= 0 and arena [i][j-1] == 2:
+         total_sum = total_sum + 2
+
+
+       if (j+1) &lt; col and arena [i][j+1] == 2:
+         total_sum = total_sum + 2
+</font>
+
+       if (i+1) &lt; row and arena [i+1][j] == 2:
+         total_sum = total_sum + 2
+
+
+ if total_sum &gt;= 10:
+     print("Points Gained:", total_sum,".Your team has survived the game.")
+  
+ else:
+     print("Points Gained:", total_sum,".Your team is out.")</pre>
+</body>
+</html>

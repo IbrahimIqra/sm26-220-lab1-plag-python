@@ -1,0 +1,129 @@
+<html>
+<head>
+<title>A1_Sec01_24301384---AREFIN-AHMED.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec01_24301384---AREFIN-AHMED.txt<p></p><pre>
+﻿Assignment Task 1 : 
+def row_rotation(exam_week,seat_status):
+   r1=len(seat_status)
+   c1 = len(seat_status[0])
+   r=(exam_week-1)%r1
+   for i in range(r):
+       lr=np.array([None] * c1)
+       for col in range(c1):
+<a name="2"></a><font color="#0000FF"><a href="match2-1.html#2" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_2_10.gif"/></a>
+
+           lr[col]=seat_status[r1-1][col]
+       for row in range(r1-1,0,-1):
+           for col in range(c1):
+                seat_status[row][col]=seat_status[row-1][col]
+       for col in range(c1):
+           seat_status[0][col]=lr[col]
+   print_matrix(seat_status)
+</font>
+
+   fr=-1
+   for row in range(r1):
+       for col in range(c1):
+           if seat_status[row][col]=='AA':
+               fr=row
+
+
+   return fr+1
+
+
+
+
+Assignment task 2 : 
+def compress_matrix(mat):
+   r1=len(mat)
+   c1 = len(mat[0])
+   nr=r1//2
+   nc=c1//2
+   cm=np.zeros((nr,nc),dtype=int)
+   for i in range(nr):
+       for j in range(nc):
+
+
+           sr=i*2
+           sc=j*2
+           tl=mat[sr][sc]
+           tr=mat[sr][sc+1]
+           bl=mat[sr+1][sc]
+           br=mat[sr+1][sc+1]
+           s=tl+tr+bl+br
+           cm[i][j]=s
+
+
+   return cm
+
+
+Assignment task 3: 
+def play_game(arena):
+   r1=len(arena)
+   c1=len(arena[0])
+   p=0
+   for i in range(r1):
+       for j in range(c1):
+           if arena[i][j]%50== 0 and arena[i][j]!=0:
+
+
+<a name="1"></a><font color="#00FF00"><a href="match2-1.html#1" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_14.gif"/></a>
+
+               if i&gt;0:
+                   if arena[i-1][j]==2:
+                       p+=2
+               if i&lt;r1-1:
+                   if arena[i+1][j]== 2:
+                       p+=2
+               if j&gt;0:
+                   if arena[i][j-1] ==2:
+                       p+=2
+               if j&lt;c1-1:
+                   if arena[i][j+1]==2:
+                       p+=2
+   if p&gt;=10:
+</font>       print(f"Points Gained:{p}. Your team has survived the game.")
+   else:
+       print(f"Points Gained: {p}.Your team is out.")
+
+
+Assignment Task 4 : 
+def rotate_secret(board):
+   n=len(board)
+   l =n//2
+   for i in range(l):
+       rt=l-i
+       t=i
+       b=n-i-1
+       lf=i
+       rg=n-i-1
+
+
+       for r in range(rt):
+<a name="0"></a><font color="#FF0000"><a href="match2-1.html#0" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_18.gif"/></a>
+
+           x=board[t][lf]
+           for k in range(t,b):
+               board[k][lf]=board[k+1][lf]
+
+
+           for k in range(lf,rg):
+               board[b][k]=board[b][k+1]
+           for k in range(b,t,-1):
+               board[k][rg]=board[k-1][rg]
+           for k in range(rg,lf+1,-1):
+               board[t][k]=board[t][k-1]
+           board[t][lf+1]=x
+</font>
+
+   for r in range(n):
+       for c in range(n):
+           print(board[r][c],end="")
+
+
+   print()</pre>
+</body>
+</html>

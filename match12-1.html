@@ -1,0 +1,106 @@
+<html>
+<head>
+<title>A1_Sec20_23201385---KHONDOKAR-FARZAD-MEHRAN.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec12_23301466---SHADMAN-SAKIB.txt<p></p><pre>
+﻿Task_1
+ def row_rotation(exam_week, seat_status):
+ r = len(seat_status)
+ c = len(seat_status[0])
+
+
+ s = exam_week % r
+
+
+ now = [None ] *  c
+
+
+ for g in range(s):
+   for j in range(c):
+     now[j] = seat_status[r- 1][j]
+   for i in range(r -2,-1, -1):
+      for j in range (c):
+         seat_status[i  + 1][j ] = seat_status[i][j]
+
+
+   for  j in range(c):
+       seat_status[ 0][j] = now[j]
+
+
+ print_matrix(seat_status)
+
+
+ for i in  range(r ):
+   for j in range(c):
+     if seat_status[i][j] == "AA":
+          return i
+
+
+
+
+
+
+
+
+Task_2
+
+
+<a name="1"></a><font color="#00FF00"><a href="match12-0.html#1" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_11.gif"/></a>
+
+def compress_matrix(mat):
+  r = len(mat)
+  c = len(mat[0])
+
+
+  new_r = r // 2
+  new_c = c //2
+
+
+  now = np.zeros((new_r, new_c), dtype = int)
+
+
+  for i in range(new_r):
+     for j in range(new_c):
+           block_sum = mat[i*2][j*2] + mat[i*2 + 1][j*2] + mat[i*2][j*2 + 1] + mat[i*2 + 1][j*2 + 1]
+</font>           now[i][j ] = block_sum
+  return now
+
+
+
+
+Task_3
+
+
+<a name="0"></a><font color="#FF0000"><a href="match12-0.html#0" target="0"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_36.gif"/></a>
+
+def play_game(arena):
+ r = len(arena)
+ c = len(arena[0])
+ total = 0
+
+
+ for a in range(r):
+   for b in range(c):
+     if arena[a][b] != 0 and arena[a][b]% 50 ==0:
+
+
+         if a &gt; 0  and arena[a-1 ][b]==2:
+            total +=2
+         if a &lt; r -1  and arena[a +1][b ]==2:
+           total +=2
+
+
+         if b &gt; 0  and arena[a ][b-1]==2:
+            total +=2
+         if b &lt; c -1  and arena[a ][b +1 ]==2:
+           total +=2
+
+
+ if total &gt;= 10:
+           print(f"Points Gained: {total}. Your team has survived the game.")
+ else:
+       print(f"Points Gained: {total}. Your team is out.")</font></pre>
+</body>
+</html>

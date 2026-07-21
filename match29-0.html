@@ -1,0 +1,101 @@
+<html>
+<head>
+<title>A1_Sec06_23301627---SADIK-ZAMAN.txt</title>
+</head>
+<body bgcolor="white">
+<hr/>
+A1_Sec06_23301627---SADIK-ZAMAN.txt<p></p><pre>
+Task 1
+def row_rotation(exam_week, seat_status):
+  r,c=seat_status.shape
+  for i in range(exam_week-1):
+    t_arr=np.array(seat_status[len(seat_status)-1])
+    for j in range(len(seat_status)-1,0,-1):
+      seat_status[j]=seat_status[j-1]
+    seat_status[j-1]=t_arr
+  flag=False
+  for k in range(r):
+    if False:
+      break
+    for l in range(c):
+      if seat_status[k][l]=='AA':
+        flag=True
+        break
+
+  return k
+Task 2
+def compress_matrix(mat):
+  r,c=mat.shape
+  arr=np.zeros((r//2,c//2),dtype=int)
+  sum_arr=np.zeros(r,dtype=int)
+  k=0
+  l=0
+  for i in range(0,(r//2)+1,2):
+    for j in range(0,(c//2)+1,2):
+      sum_arr[k]=mat[i][j]+mat[i+1][j]+mat[i][j+1]+mat[i+1][j+1]
+      k+=1
+  for i in range(len(arr)):
+    for j in range(len(arr)):
+      arr[i][j]=sum_arr[l]
+      l+=1
+<a name="1"></a><font color="#00FF00"><a href="match29-1.html#1" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_1_5.gif"/></a>
+
+  return arr
+Task 3
+def play_game(arena):
+  r,c=arena.shape
+  t=0
+  for i in range(r):
+    for j in range(c):
+      if arena[i][j]%50==0 and arena[i][j]!=0:
+</font>        point=0
+        if i&gt;0 and arena[i-1][j]==2:
+          point+=2
+        if i&lt;r-1 and arena[i+1][j]==2:
+          point+=2
+        if j&gt;0 and arena[i][j-1]==2:
+          point+=2
+        if j&lt;c-1 and arena[i][j+1]==2:
+          point+=2
+        t+=point
+
+  if t&lt;10:
+    return f'Points Gained: {t}. Your team is out'
+  else:
+    return f'Points Gained: {t}. Your team has survived the game'
+Task 4
+def rotate_secret(board):
+  r,c=board.shape
+  layer=r//2
+
+  for x in range(layer-1,-1,-1):
+    top=x
+    left=x
+    bottom=r-1-x
+    right=c-1-x
+
+    for t in range(layer-x):
+<a name="0"></a><font color="#FF0000"><a href="match29-1.html#0" target="1"><img align="left" alt="other" border="0" src="http://moss.stanford.edu/bitmaps/tm_0_22.gif"/></a>
+
+      temp=board[top][left]
+
+      for i in range(top,bottom):
+        board[i][left]=board[i+1][left]
+
+      for i in range(left,right):
+        board[bottom][i]=board[bottom][i+1]
+
+      for i in range(bottom,right,-1):
+        board[i][right]=board[i-1][right]
+
+      for i in range(right,left+1,-1):
+        board[top][i]=board[top][i-1]
+
+      board[top][left+1]=temp
+
+  for i in range(r):
+    for j in range(c):
+      print(board[i][j],end="")
+</font>  print()</pre>
+</body>
+</html>
